@@ -661,12 +661,6 @@ class _HomePageState extends State<HomePage> {
           'よく食べる間食・サブの追加・編集',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
-        const Text(
-          '主食は入れなくてOKです。カロリーとタンパク質は目安です。',
-          style: TextStyle(color: Colors.black54),
-        ),
-        const SizedBox(height: 16),
-
         Card(
           child: ListTile(
             title: const Text('タンパク質の目標'),

@@ -10,6 +10,8 @@
 | --- | --- | --- |
 | <img src="docs/images/today.png" alt="今日画面" width="220"> | <img src="docs/images/calendar.png" alt="カレンダー画面" width="220"> | <img src="docs/images/items.png" alt="品目画面" width="220"> |
 
+[デモ動画を見る（約19秒）](docs/demo.mp4)
+
 ## 主な機能
 
 - よく食べる間食・サブをタップして記録

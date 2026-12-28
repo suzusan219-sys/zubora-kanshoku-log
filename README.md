@@ -1,17 +1,86 @@
-# zubora_kanshoku_log
+# ずぼら間食ログ
 
-A new Flutter project.
+主食（朝・昼・晩）以外の間食・サブだけを、タップで記録する食生活記録アプリです。
 
-## Getting Started
+食事管理アプリは高機能なものが多い一方で、毎食すべてを入力するのは手間がかかり、記録が続きにくいと感じました。そこで、よく食べる間食・サブをあらかじめ登録しておき、食べたらタップするだけで記録できる形に絞りました。
 
-This project is a starting point for a Flutter application.
+## スクリーンショット
 
-A few resources to get you started if this is your first Flutter project:
+| 今日 | カレンダー | 品目 |
+| --- | --- | --- |
+| <img src="docs/images/today.png" alt="今日画面" width="220"> | <img src="docs/images/calendar.png" alt="カレンダー画面" width="220"> | <img src="docs/images/items.png" alt="品目画面" width="220"> |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 主な機能
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- よく食べる間食・サブをタップして記録
+- カロリーとタンパク質の合計を自動集計
+- タンパク質の目標を設定し、達成状況を確認
+- カレンダーで日ごとの記録を見返す
+- 品目の追加・編集・削除
+- 誤ってタップした記録の取り消し
+- 端末内に保存し、アプリを閉じても記録が残る
+
+初期登録の例：サラダチキン、パックご飯、納豆、ゆで卵、プロテインドリンク、ヨーグルト、ひじき煮、インスタント味噌汁
+
+※カロリーとタンパク質は目安であり、品目ごとに編集できます。
+
+## 工夫した点
+
+- 主食まで記録するのではなく、間食・サブだけに絞って入力の負担を下げた
+- 検索や文字入力をなくし、よく食べるものをタップするだけにした
+- 在庫管理は、買うたびに数を合わせる手間が増えるため、あえて入れなかった
+- カレンダーではタンパク質の量に応じて色の濃さが変わり、続けている日が一目で分かる
+- 品目を編集しても過去の記録が変わらないよう、記録時点の名前・カロリー・タンパク質を保存した
+- 端まで引っ張ったときに画面が伸びる表示を止め、品目の絵文字を外して見た目をすっきりさせた
+
+## 既存の食事管理アプリとの違い
+
+既存アプリにも、よく食べるものを登録して記録する機能はあります。ただし多くは朝・昼・晩まで含めた総合的な食事管理を前提としています。
+
+本アプリは、主食を記録しない代わりに、間食・サブの記録だけを極端に簡単にすることを目的にしています。
+
+## 使用技術
+
+- Flutter / Dart
+- shared_preferences（端末内保存）
+- Git / GitHub
+- VS Code
+- Androidエミュレータ（Medium Phone、Android 16 / API 36）
+
+動作確認環境：Flutter 3.47.4（stable）、Android SDK 36.0.0、Windows
+
+## 動かし方
+
+Flutterの開発環境を用意し、Androidエミュレータを起動したうえで、プロジェクトのフォルダで次を実行します。
+
+```powershell
+flutter pub get
+flutter devices
+flutter run -d emulator-5554
+```
+
+`emulator-5554` の部分は、`flutter devices` で表示された実行先のIDに置き換えてください。
+
+## コードの構成
+
+主なコードは `lib/main.dart` にまとめています。
+
+1. `Food` と `FoodLog`：品目と記録のデータの形
+2. `initialFoods`：最初から入っている8品目
+3. `addLog`：品目をタップしたときに記録する処理
+4. `saveData` / `loadData`：端末内への保存と読み込み
+5. `buildTodayPage` / `buildCalendarPage` / `buildFoodsPage`：今日・カレンダー・品目の各画面
+6. `NoStretchScrollBehavior`：端まで引っ張ったときに画面が伸びる表示を止める設定
+
+## 今後追加したい機能
+
+- 品目の並び替え
+- よく記録する順への自動並び替え
+- 週間・月間のタンパク質の推移表示
+- 賞味期限の管理
+
+## 開発について
+
+構想と仕様の決定は自分で行い、初期実装はAIの支援を受けて開発しました。現在は、エミュレータで動かして動作を確認しながらコードを読み解き、小さな修正を自分で入れられるよう学習しています。
+
+自分で入れた修正として、端まで引っ張ったときに画面が伸びる表示を止める設定と、品目の絵文字表示を外す変更を行いました。
